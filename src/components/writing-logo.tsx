@@ -117,8 +117,9 @@ export function createWritingAnimation(progress: Animated.Value, intro: Animated
     grow: enter(SPLASH_SIZE / LOGO_SIZE, 1),
     pieces: PIECES.map(({ at }) => over([[at - 1, 0], [at, 1]])),
     // The old page turns up over the rings, away from the pen.
-    flip: over([[0, '0deg'], [FLIP * 0.3, '14deg'], [FLIP * 0.65, '58deg'], [FLIP * 0.95, '90deg']]),
-    oldPage: over([[FLIP * 0.94, 1], [FLIP * 0.95, 0]]),
+    flip: over([[0, '0deg'], [FLIP * 0.3, '14deg'], [FLIP * 0.65, '58deg'], [FLIP * 0.95, '90deg'], [FLIP, '0deg']]),
+    // It comes back flat over the finished letter, whose drawn outline is smoother than the pieces.
+    oldPage: over([[FLIP * 0.94, 1], [FLIP * 0.95, 0], [REST, 0], [REST + 1, 1]]),
     pen: {
       opacity: intro.interpolate({ inputRange: [0, 0.35, 0.7], outputRange: [0, 0, 1], extrapolate: 'clamp' }),
       x: Animated.add(over(path.map(({ at, point }) => [at, point[0] * UNIT])), enter(80, 0)),
@@ -138,7 +139,7 @@ export type WritingAnimation = ReturnType<typeof createWritingAnimation>;
 
 export const PICTURE_COUNT = 4;
 
-export function WritingLogo({ animation, onPictureLoad }: { animation: WritingAnimation; onPictureLoad: () => void }) {
+export function WritingLogo({ animation, onPictureLoad }: { animation: WritingAnimation; onPictureLoad?: () => void }) {
   const { pen } = animation;
   return (
     <Animated.View style={[styles.logo, { transform: [{ scale: animation.grow }] }]}>

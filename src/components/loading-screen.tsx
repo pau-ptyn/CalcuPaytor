@@ -16,19 +16,22 @@ const START = '#1B4A8A';
 const LOOPS = 2;
 const HANDOVER = 120;
 const INTRO = 400;
-/** The logo goes first, so it never overlaps the picture on the first slide. */
+/** The logo goes first, so it never overlaps the calculator. */
 const LOGO_OUT = 180;
 const FADE_OUT = 260;
+const TO_GET_STARTED = 600;
 
 interface Props {
   /** The app behind this screen can be shown. Until then the pen keeps writing. */
   ready: boolean;
+  /** The get-started screen comes next. It shows the same logo, so the logo stays while the rest fades in. */
+  toGetStarted: boolean;
   /** The first frame is drawn, so Android's own splash screen can go. */
   onShown: () => void;
   onDone: () => void;
 }
 
-export function LoadingScreen({ ready, onShown, onDone }: Props) {
+export function LoadingScreen({ ready, toGetStarted, onShown, onDone }: Props) {
   const [screen] = useState(() => new Animated.Value(1));
   const [logo] = useState(() => new Animated.Value(1));
   const [intro] = useState(() => new Animated.Value(0));
@@ -38,6 +41,7 @@ export function LoadingScreen({ ready, onShown, onDone }: Props) {
   const [waited, setWaited] = useState(false);
   const started = waited || loaded >= PICTURE_COUNT;
   const readyRef = useRef(ready);
+  const [stay] = useState(toGetStarted);
 
   useEffect(() => {
     readyRef.current = ready;
@@ -62,7 +66,10 @@ export function LoadingScreen({ ready, onShown, onDone }: Props) {
       Animated.timing(value, { toValue, duration, easing, useNativeDriver: true }).start(() => {
         if (!stopped) then?.();
       });
-    const leave = () => run(logo, 0, LOGO_OUT, () => run(screen, 0, FADE_OUT, onDone));
+    const leave = () => {
+      if (stay) run(screen, 0, TO_GET_STARTED, onDone);
+      else run(logo, 0, LOGO_OUT, () => run(screen, 0, FADE_OUT, onDone));
+    };
     const wait = () => {
       if (readyRef.current) leave();
       else timer = setTimeout(wait, 100);
@@ -89,18 +96,20 @@ export function LoadingScreen({ ready, onShown, onDone }: Props) {
       clearTimeout(timer);
       [intro, progress, logo, screen].forEach((value) => value.stopAnimation());
     };
-  }, [started, intro, progress, logo, screen, onShown, onDone]);
+  }, [started, stay, intro, progress, logo, screen, onShown, onDone]);
 
   return (
     <Animated.View
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel="CalcuPaytor"
+      // Fade as one picture. Without this, Android fades each part and the logo below shows through dimmed.
+      needsOffscreenAlphaCompositing
       style={[StyleSheet.absoluteFill, styles.screen, { opacity: screen }]}>
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: intro }]}>
         <BlueClouds />
       </Animated.View>
-      <Animated.View style={{ opacity: logo }}>
+      <Animated.View needsOffscreenAlphaCompositing style={{ opacity: logo }}>
         <WritingLogo animation={writing} onPictureLoad={() => setLoaded((n) => n + 1)} />
       </Animated.View>
     </Animated.View>

@@ -14,7 +14,6 @@ const chrome = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Applic
 
 const mark = readFileSync(join(root, 'assets/brand/mark.svg'), 'utf8');
 const mono = readFileSync(join(root, 'assets/brand/mark-mono.svg'), 'utf8');
-const welcome = readFileSync(join(root, 'assets/brand/welcome.svg'), 'utf8');
 
 /** The logo without some of its parts. The parts are the ids in mark.svg. */
 const without = (...ids) => mark.replace(/(<svg [^>]*>)/, `$1<style>${ids.map((id) => '#' + id).join()}{display:none}</style>`);
@@ -40,7 +39,6 @@ const outputs = [
   { file: 'loading/page.png', size: 900, art: upright(without('back', 'rings', 'pen')) },
   { file: 'loading/rings.png', size: 900, art: upright(without('back', 'page', 'letter', 'pen')) },
   { file: 'loading/pen.png', size: 200, height: 750, art: upright(without('tilt')).replace('0 0 240 240', '-20 -146 40 150') },
-  { file: 'welcome.png', size: 1200, height: 990, art: welcome },
   { file: 'favicon.png', size: 512, art: mark, scale: 0.88, background: true, radius: 112 },
 ];
 

@@ -4,7 +4,6 @@ import {
   Animated,
   BackHandler,
   Easing,
-  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -16,7 +15,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BlueClouds, ProgressLine } from '@/components/blue-clouds';
 import { RoleOptions } from '@/components/role-options';
-import { Fonts, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { createWritingAnimation, WritingLogo } from '@/components/writing-logo';
+import { Fonts, MaxContentWidth, Spacing } from '@/constants/theme';
 import { usePreferences, useTr, type Language, type Role } from '@/lib/preferences';
 import { terms, TERMS_VERSION } from '@/lib/terms';
 
@@ -37,6 +37,8 @@ export default function WelcomeScreen() {
   const [role, setRole] = useState<Role | null>(savedRole);
   const [agreed, setAgreed] = useState(false);
   const [position] = useState(() => new Animated.Value(0));
+  // The finished logo, exactly where the loading screen left it.
+  const [logo] = useState(() => createWritingAnimation(new Animated.Value(1), new Animated.Value(1)));
 
   useEffect(() => {
     Animated.timing(position, {
@@ -82,20 +84,37 @@ export default function WelcomeScreen() {
   return (
     <View style={styles.screen}>
       <BlueClouds />
-      <View style={[styles.top, { marginTop: insets.top }]}>
-        {step > 0 ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={tr('Back', 'Bumalik')}
-            onPress={() => setStep(step - 1)}
-            style={styles.back}>
-            <Ionicons name="arrow-back" size={26} color="#FFFFFF" />
-          </Pressable>
-        ) : (
-          <Text accessibilityRole="header" style={styles.brand}>
-            CalcuPaytor
-          </Text>
-        )}
+      <Animated.View
+        accessible
+        accessibilityRole="header"
+        accessibilityLabel="CalcuPaytor"
+        aria-hidden={step !== 0}
+        importantForAccessibility={step === 0 ? 'auto' : 'no-hide-descendants'}
+        style={[
+          StyleSheet.absoluteFill,
+          styles.logo,
+          { transform: [{ translateX: Animated.multiply(position, -width) }] },
+        ]}>
+        <WritingLogo animation={logo} />
+      </Animated.View>
+      <Animated.View
+        aria-hidden={step === 0}
+        importantForAccessibility={step === 0 ? 'no-hide-descendants' : 'auto'}
+        style={[
+          styles.top,
+          {
+            marginTop: insets.top,
+            pointerEvents: step === 0 ? 'none' : 'auto',
+            opacity: position.interpolate({ inputRange: [0, 1], outputRange: [0, 1], extrapolate: 'clamp' }),
+          },
+        ]}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tr('Back', 'Bumalik')}
+          onPress={() => setStep(Math.max(0, step - 1))}
+          style={styles.back}>
+          <Ionicons name="arrow-back" size={26} color="#FFFFFF" />
+        </Pressable>
         <View accessibilityRole="radiogroup" accessibilityLabel={tr('Language', 'Wika')} style={styles.languages}>
           {LANGUAGES.map(({ value, label, name }) => (
             <Pressable
@@ -114,7 +133,7 @@ export default function WelcomeScreen() {
             </Pressable>
           ))}
         </View>
-      </View>
+      </Animated.View>
 
       <Animated.View
         style={[
@@ -122,31 +141,7 @@ export default function WelcomeScreen() {
           { width: width * STEPS },
           { transform: [{ translateX: Animated.multiply(position, -width) }] },
         ]}>
-        {slide(
-          0,
-          <>
-            <Image
-              source={require('../../assets/images/welcome.png')}
-              resizeMode="contain"
-              accessible={false}
-              style={styles.picture}
-            />
-            <View
-              accessible
-              accessibilityRole="header"
-              accessibilityLabel={tr('Know your real take-home pay', 'Alamin ang totoong maiuuwing sahod')}
-              style={styles.headline}>
-              <Text maxFontSizeMultiplier={1.2} style={styles.headlineText}>
-                {tr('Know your real', 'Alamin ang totoong')}
-              </Text>
-              <View style={styles.highlight}>
-                <Text maxFontSizeMultiplier={1.2} style={styles.headlineText}>
-                  {tr('take-home pay', 'maiuuwing sahod')}
-                </Text>
-              </View>
-            </View>
-          </>,
-        )}
+        {slide(0, null)}
         {slide(
           1,
           <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
@@ -248,23 +243,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  brand: { fontFamily: Fonts.display, fontSize: 24, color: '#FFFFFF' },
+  logo: { alignItems: 'center', justifyContent: 'center' },
   back: { width: 48, height: 48, marginLeft: -12, alignItems: 'center', justifyContent: 'center' },
   languages: { flexDirection: 'row', padding: 3, borderRadius: 99, backgroundColor: 'rgba(14,39,72,0.45)' },
   language: { minWidth: 48, height: 32, borderRadius: 99, alignItems: 'center', justifyContent: 'center' },
   languageText: { fontFamily: Fonts.bold, fontSize: 13 },
   slides: { flex: 1, flexDirection: 'row' },
   slide: { flex: 1, width: '100%', maxWidth: MaxContentWidth, paddingHorizontal: ProgressLine.side },
-  picture: { flex: 1, width: '100%', minHeight: 120, marginVertical: Spacing.md },
-  headline: {
-    alignItems: 'flex-start',
-    gap: Spacing.xs,
-    padding: Spacing.xl,
-    borderRadius: 28,
-    backgroundColor: '#A9CDFB',
-  },
-  headlineText: { fontFamily: Fonts.display, fontSize: 32, lineHeight: 42, color: INK },
-  highlight: { marginLeft: -Spacing.sm, paddingHorizontal: Spacing.md, borderRadius: Radius.md, backgroundColor: '#FFFFFF' },
   scroll: { flexGrow: 1, paddingBottom: Spacing.lg },
   title: { fontFamily: Fonts.display, fontSize: 30, lineHeight: 38, color: '#FFFFFF', marginTop: Spacing.sm },
   lead: {
