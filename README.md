@@ -1,5 +1,7 @@
 # CalcuPaytor
 
+<img src="assets/images/icon.png" width="96" alt="CalcuPaytor logo: a P folded from a strip of paper">
+
 An Android app that works out take-home pay in the Philippines. It runs offline, and what you type stays on your phone.
 
 > **Results are estimates.** They are not official payroll figures, or tax or legal advice. See [Accuracy](#accuracy).
@@ -114,7 +116,7 @@ If an agency changes how something is computed, and not just a number, edit the 
 
 ## Update the icon
 
-Edit `mark.svg` and `mark-mono.svg` in `assets/brand/`, then run:
+Edit the SVG files in `assets/brand/`: `mark.svg` (logo), `mark-dark.svg` (dark mode), `mark-mono.svg` (one-colour Android icon) and `wordmark.svg` (the name on the opening screen). Then run:
 
 ```bash
 node scripts/render-icons.mjs

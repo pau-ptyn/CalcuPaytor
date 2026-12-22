@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- Peso sign: the top bar is the whole pay, the bar below is the same pay after it is split. -->
-  <path fill="#FFFFFF" fill-rule="evenodd" d="M300 156H520A250 250 0 0 1 769.6 420H300Z M440 256V356H661.4A150 150 0 0 0 520 256Z"/>
-  <path fill="#FFFFFF" d="M300 572H706.9A250 250 0 0 1 520 656H440V868H300Z"/>
-  <rect fill="#FFFFFF" x="160" y="356" width="704" height="64" rx="20"/>
-  <clipPath id="split"><rect x="160" y="446" width="704" height="100" rx="24"/></clipPath>
-  <g clip-path="url(#split)">
-    <rect x="160" y="446" width="296" height="100" fill="#F6C644"/>
-    <rect x="456" y="446" width="126" height="100" fill="#A594EA"/>
-    <rect x="582" y="446" width="106" height="100" fill="#62C795"/>
-    <rect x="688" y="446" width="86" height="100" fill="#F5985A"/>
-    <rect x="774" y="446" width="90" height="100" fill="#EE6E78"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 240 240">
+  <!-- A P folded from one strip of paper, like a bill or a payslip. -->
+  <path fill="#7DB2F7" d="M58 22H150L198 68H58Z"/>
+  <path fill="#3F86E8" d="M58 68H104V178L58 218Z"/>
+  <path fill="#2C6BC4" d="M152 68H198V112H152Z"/>
+  <path fill="#1B4A8A" d="M104 112H198L150 158H104Z"/>
 </svg>
