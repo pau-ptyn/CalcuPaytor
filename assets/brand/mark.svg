@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 240 240">
-  <!-- A P folded from one strip of paper, like a bill or a payslip. -->
-  <path fill="#7DB2F7" d="M58 22H150L198 68H58Z"/>
-  <path fill="#3F86E8" d="M58 68H104V178L58 218Z"/>
-  <path fill="#2C6BC4" d="M152 68H198V112H152Z"/>
-  <path fill="#1B4A8A" d="M104 112H198L150 158H104Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <g id="tilt" transform="rotate(-8 110 130)" stroke="#0E2748" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path id="back" d="M50 58H186V222H50Z" fill="#7DB2F7"/>
+    <path id="page" d="M34 50H172V212H34Z" fill="#FFFFFF"/>
+    <path id="letter" d="M92 84C92 120 88 152 76 184M64 98C80 74 134 70 134 100C134 128 102 136 82 128" stroke="#3F86E8" stroke-width="13"/>
+    <g id="rings">
+      <path d="M62 62V40a10 10 0 0 1 20 0M94 62V40a10 10 0 0 1 20 0M126 62V40a10 10 0 0 1 20 0" stroke-width="13"/>
+      <path d="M62 62V40a10 10 0 0 1 20 0M94 62V40a10 10 0 0 1 20 0M126 62V40a10 10 0 0 1 20 0" stroke="#A9CDFB" stroke-width="6"/>
+    </g>
+  </g>
+  <g id="pen" transform="translate(112 191) rotate(46)" stroke="#0E2748" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-6 0L6 -6V-20H-6Z" fill="#0E2748"/>
+    <path d="M-8 -20H8L15 -42H-15Z" fill="#F6C644"/>
+    <path d="M-15 -42H15V-140H-15Z" fill="#7DB2F7"/>
+    <path d="M-5 -56V-122" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
 </svg>

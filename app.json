@@ -11,7 +11,7 @@
       "package": "com.calcupaytor.app",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#FFFFFF",
+        "backgroundColor": "#2C6BC4",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -33,7 +33,7 @@
         {
           "backgroundColor": "#1B4A8A",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 160
+          "imageWidth": 168
         }
       ],
       "expo-sqlite",

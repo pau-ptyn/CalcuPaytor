@@ -213,7 +213,7 @@ export default function WelcomeScreen() {
                 style={[
                   styles.filled,
                   {
-                    // The first part is already full: it is the line from the loading screen.
+                    // The first part is always full.
                     opacity: i === 0 ? 1 : position.interpolate({
                       inputRange: [i - 1, i - 0.9],
                       outputRange: [0, 1],

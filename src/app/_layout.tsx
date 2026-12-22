@@ -47,9 +47,7 @@ function App() {
     <>
       <StatusBar style="light" />
       {ready ? <Navigator accepted={accepted} /> : null}
-      {opening ? (
-        <LoadingScreen ready={ready} toGetStarted={!accepted} onShown={hideSplash} onDone={finishOpening} />
-      ) : null}
+      {opening ? <LoadingScreen ready={ready} onShown={hideSplash} onDone={finishOpening} /> : null}
     </>
   );
 }

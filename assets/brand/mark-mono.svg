@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 240 240">
-  <!-- A P folded from one strip of paper, like a bill or a payslip. -->
-  <!-- One colour only, so gaps show the folds. -->
-  <path fill="#FFFFFF" d="M58 22H150L192 62H58Z"/>
-  <path fill="#FFFFFF" d="M58 70H104V178L58 218Z"/>
-  <path fill="#FFFFFF" d="M152 70H198V108H152Z"/>
-  <path fill="#FFFFFF" d="M112 116H194L150 158H112Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="240">
+    <rect width="240" height="240" fill="#FFFFFF"/>
+    <path transform="rotate(-8 110 130)" d="M92 84C92 120 88 152 76 184M64 98C80 74 134 70 134 100C134 128 102 136 82 128" stroke="#000000" stroke-width="14"/>
+    <path transform="translate(112 191) rotate(46)" d="M-6 0L6 -6V-20L15 -42V-140H-15V-42L-6 -20Z" fill="#000000" stroke="#000000" stroke-width="22"/>
+  </mask>
+  <g mask="url(#cut)">
+    <g transform="rotate(-8 110 130)" stroke="#FFFFFF">
+      <path d="M34 50H172V212H34Z" fill="#FFFFFF" stroke-width="7"/>
+      <path d="M62 50V40a10 10 0 0 1 20 0M94 50V40a10 10 0 0 1 20 0M126 50V40a10 10 0 0 1 20 0" stroke-width="8"/>
+    </g>
+  </g>
+  <path transform="translate(112 191) rotate(46)" d="M-6 0L6 -6V-20L15 -42V-140H-15V-42L-6 -20Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5"/>
 </svg>

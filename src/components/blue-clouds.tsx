@@ -13,5 +13,5 @@ export function BlueClouds() {
   return <View style={[StyleSheet.absoluteFill, { backgroundImage: CLOUDS }]} />;
 }
 
-/** The get-started progress line. The line of the loading screen travels here and splits into it. */
+/** The get-started progress line. */
 export const ProgressLine = { side: 24, bottom: 20, height: 4, gap: 8 } as const;

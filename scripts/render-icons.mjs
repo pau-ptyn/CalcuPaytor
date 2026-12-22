@@ -11,44 +11,37 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const chrome = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const WHITE = '#FFFFFF';
 
 const mark = readFileSync(join(root, 'assets/brand/mark.svg'), 'utf8');
-const markLight = readFileSync(join(root, 'assets/brand/mark-light.svg'), 'utf8');
 const mono = readFileSync(join(root, 'assets/brand/mark-mono.svg'), 'utf8');
 const welcome = readFileSync(join(root, 'assets/brand/welcome.svg'), 'utf8');
 
+/** The logo without some of its parts. The parts are the ids in mark.svg. */
+const without = (...ids) => mark.replace(/(<svg [^>]*>)/, `$1<style>${ids.map((id) => '#' + id).join()}{display:none}</style>`);
+/** Upright, for the loading animation, which tilts and moves the parts itself. */
+const upright = (svg) => svg.replace(/(<svg [^>]*>)/, '$1<style>#tilt,#pen{transform:none}</style>');
+
 // Android shows only the middle of an adaptive layer. The safe circle is 66 of 108dp, and
-// 0.5 keeps every corner of the mark inside it.
-const ADAPTIVE_SCALE = 0.5;
+// 0.6 keeps the whole notepad and pen inside it.
+const ADAPTIVE_SCALE = 0.6;
 
-/** The light mark cut into the nine boxes that fold in the loading animation, from the tail to the end. */
-const boxes = [
-  ['#D6E7FD', 'M58 158H104V178L58 218Z'],
-  ['#D6E7FD', 'M58 112H104V158H58Z'],
-  ['#D6E7FD', 'M58 68H104V112H58Z'],
-  ['#FFFFFF', 'M58 22H104V68H58Z'],
-  ['#FFFFFF', 'M104 22H150V68H104Z'],
-  ['#FFFFFF', 'M150 22L198 68H150Z'],
-  ['#B3D3FC', 'M152 68H198V112H152Z'],
-  ['#8FBDF8', 'M150 112H198L150 158Z'],
-  ['#8FBDF8', 'M104 112H150V158H104Z'],
-].map(
-  ([color, d]) =>
-    // The thin outline hides the gaps between boxes.
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><path fill="${color}" stroke="${color}" stroke-width=".8" stroke-linejoin="round" d="${d}"/></svg>`,
-);
+/** Blended blue behind the logo, like the loading screen. */
+const BLUE = `<radialGradient id="light" cx=".9" cy=".05" r="1"><stop stop-color="#8CC0FF"/><stop offset="1" stop-color="#8CC0FF" stop-opacity="0"/></radialGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#3F86E8"/><stop offset="1" stop-color="#1B4A8A"/></linearGradient>`;
 
-/** scale is the size of the mark's own square relative to the canvas. */
+/** scale is the size of the logo's own square relative to the canvas. */
 const outputs = [
-  { file: 'icon.png', size: 1024, art: mark, scale: 0.72, background: WHITE },
+  { file: 'icon.png', size: 1024, art: mark, scale: 0.82, background: true },
   { file: 'android-icon-foreground.png', size: 1024, art: mark, scale: ADAPTIVE_SCALE },
-  { file: 'android-icon-background.png', size: 1024, background: WHITE },
+  { file: 'android-icon-background.png', size: 1024, background: true },
   { file: 'android-icon-monochrome.png', size: 1024, art: mono, scale: ADAPTIVE_SCALE },
-  { file: 'splash-icon.png', size: 1024, art: markLight, scale: 150 / 160 },
-  ...boxes.map((art, i) => ({ file: `loading/${i + 1}.png`, size: 600, art })),
+  { file: 'splash-icon.png', size: 1024, art: without('letter', 'pen') },
+  { file: 'loading/pad.png', size: 900, art: upright(without('letter', 'rings', 'pen')) },
+  { file: 'loading/page.png', size: 900, art: upright(without('back', 'rings', 'pen')) },
+  { file: 'loading/rings.png', size: 900, art: upright(without('back', 'page', 'letter', 'pen')) },
+  { file: 'loading/pen.png', size: 200, height: 750, art: upright(without('tilt')).replace('0 0 240 240', '-20 -146 40 150') },
   { file: 'welcome.png', size: 1200, height: 990, art: welcome },
-  { file: 'favicon.png', size: 512, art: mark, scale: 0.86, background: WHITE, radius: 112 },
+  { file: 'favicon.png', size: 512, art: mark, scale: 0.88, background: true, radius: 112 },
 ];
 
 const work = mkdtempSync(join(tmpdir(), 'calcupaytor-icons-'));
@@ -62,7 +55,7 @@ try {
       ? art.replace('<svg ', `<svg x="${offset}" y="${offset}" width="${px}" height="${artHeight}" `)
       : '';
     const fill = background
-      ? `<rect width="${size}" height="${size}" rx="${radius}" fill="${background}"/>`
+      ? BLUE + ['blue', 'light'].map((id) => `<rect width="${size}" height="${size}" rx="${radius}" fill="url(#${id})"/>`).join('')
       : '';
     const page = join(work, 'page.html');
     writeFileSync(

@@ -1,6 +1,6 @@
 # CalcuPaytor
 
-<img src="assets/images/icon.png" width="96" alt="CalcuPaytor logo: a P folded from a strip of paper">
+<img src="assets/images/icon.png" width="96" alt="CalcuPaytor logo: a pen writing a P on a notepad">
 
 An Android app that works out take-home pay in the Philippines. It runs offline, and what you type stays on your phone.
 
@@ -116,7 +116,7 @@ If an agency changes how something is computed, and not just a number, edit the 
 
 ## Update the icon
 
-Edit the SVG files in `assets/brand/`: `mark.svg` (logo), `mark-light.svg` (loading screen), `mark-mono.svg` (one-colour Android icon) and `welcome.svg` (get-started picture). Then run:
+Edit the SVG files in `assets/brand/`: `mark.svg` (logo), `mark-mono.svg` (one-colour Android icon) and `welcome.svg` (get-started picture). Then run:
 
 ```bash
 node scripts/render-icons.mjs
