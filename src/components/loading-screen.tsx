@@ -15,11 +15,11 @@ const START = '#1B4A8A';
 
 const LOOPS = 2;
 const HANDOVER = 120;
-const INTRO = 400;
+const INTRO = 600;
 /** The logo goes first, so it never overlaps the calculator. */
 const LOGO_OUT = 180;
 const FADE_OUT = 260;
-const TO_GET_STARTED = 600;
+const TO_GET_STARTED = 800;
 
 interface Props {
   /** The app behind this screen can be shown. Until then the pen keeps writing. */

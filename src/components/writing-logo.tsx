@@ -13,11 +13,11 @@ const PIVOT = [110, 130] as const;
 const INK = 13;
 
 /** One loop in ms. Time 0 is a written page, so the first loop starts at FLIP, on an empty one. */
-const FLIP = 350;
-const STEM = [FLIP, FLIP + 320] as const;
-const BOWL = [STEM[1] + 140, STEM[1] + 640] as const;
-const REST = BOWL[1] + 170;
-export const WRITE_LOOP = REST + 320;
+const FLIP = 560;
+const STEM = [FLIP, FLIP + 560] as const;
+const BOWL = [STEM[1] + 220, STEM[1] + 1100] as const;
+const REST = BOWL[1] + 270;
+export const WRITE_LOOP = REST + 450;
 export const FIRST_WRITE = FLIP / WRITE_LOOP;
 
 type Point = [x: number, y: number];
@@ -128,8 +128,8 @@ export function createWritingAnimation(progress: Animated.Value, intro: Animated
         [STEM[0], '46deg'],
         [STEM[1], '51deg'],
         [BOWL[0], '46deg'],
-        [BOWL[0] + 125, '53deg'],
-        [BOWL[0] + 375, '39deg'],
+        [BOWL[0] * 0.75 + BOWL[1] * 0.25, '53deg'],
+        [BOWL[0] * 0.25 + BOWL[1] * 0.75, '39deg'],
         [BOWL[1], '46deg'],
       ]),
     },
