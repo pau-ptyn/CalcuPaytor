@@ -7,13 +7,16 @@ import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useState } from 'react';
 
+import { LoadingScreen } from '@/components/loading-screen';
 import { Fonts } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { PreferencesProvider, usePreferences, useTr } from '@/lib/preferences';
 
 SplashScreen.preventAutoHideAsync();
+
+const hideSplash = () => SplashScreen.hide();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
@@ -23,14 +26,13 @@ export default function RootLayout() {
     HankenGrotesk_800ExtraBold,
     ...Ionicons.font,
   });
-  const ready = loaded || !!error;
-  useEffect(() => {
-    if (ready) SplashScreen.hideAsync();
-  }, [ready]);
-  if (!ready) return null;
+  const [opening, setOpening] = useState(true);
+  const [finishOpening] = useState(() => () => setOpening(false));
+  if (!loaded && !error) return null;
   return (
     <PreferencesProvider>
       <Navigator />
+      {opening ? <LoadingScreen onReady={hideSplash} onDone={finishOpening} /> : null}
     </PreferencesProvider>
   );
 }

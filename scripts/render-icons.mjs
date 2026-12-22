@@ -14,7 +14,7 @@ const chrome = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Applic
 const WHITE = '#FFFFFF';
 
 const mark = readFileSync(join(root, 'assets/brand/mark.svg'), 'utf8');
-const markDark = readFileSync(join(root, 'assets/brand/mark-dark.svg'), 'utf8');
+const markLight = readFileSync(join(root, 'assets/brand/mark-light.svg'), 'utf8');
 const mono = readFileSync(join(root, 'assets/brand/mark-mono.svg'), 'utf8');
 const wordmark = readFileSync(join(root, 'assets/brand/wordmark.svg'), 'utf8');
 
@@ -38,8 +38,7 @@ const outputs = [
   { file: 'android-icon-foreground.png', size: 1024, art: mark, scale: ADAPTIVE_SCALE },
   { file: 'android-icon-background.png', size: 1024, background: WHITE },
   { file: 'android-icon-monochrome.png', size: 1024, art: mono, scale: ADAPTIVE_SCALE },
-  { file: 'splash-icon.png', size: 1024, art: splash(mark, '#0E2748') },
-  { file: 'splash-icon-dark.png', size: 1024, art: splash(markDark, WHITE) },
+  { file: 'splash-icon.png', size: 1024, art: splash(markLight, WHITE) },
   { file: 'favicon.png', size: 512, art: mark, scale: 0.86, background: WHITE, radius: 112 },
 ];
 

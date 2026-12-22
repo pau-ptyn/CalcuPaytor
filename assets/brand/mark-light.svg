@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 240 240">
+  <!-- A P folded from one strip of paper, like a bill or a payslip. -->
+  <path fill="#FFFFFF" d="M58 22H150L198 68H58Z"/>
+  <path fill="#D6E7FD" d="M58 68H104V178L58 218Z"/>
+  <path fill="#B3D3FC" d="M152 68H198V112H152Z"/>
+  <path fill="#8FBDF8" d="M104 112H198L150 158H104Z"/>
+</svg>
