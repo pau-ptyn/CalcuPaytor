@@ -5,10 +5,15 @@ import { kv } from '@/lib/kv';
 
 export type Language = 'en' | 'fil';
 export type Appearance = 'system' | 'light' | 'dark';
+export type Role = 'employee' | 'freelancer' | 'business' | 'other';
 
 interface Preferences {
   language: Language;
   appearance: Appearance;
+  /** Chosen on the get-started screen. Decides which calculator opens first. */
+  role: Role | null;
+  /** Version of the terms this person agreed to. 0 means none yet. */
+  acceptedTerms: number;
 }
 
 interface PreferencesContextValue extends Preferences {
@@ -17,9 +22,10 @@ interface PreferencesContextValue extends Preferences {
 }
 
 const KEY = 'preferences';
-const DEFAULTS: Preferences = { language: 'en', appearance: 'system' };
+const DEFAULTS: Preferences = { language: 'en', appearance: 'system', role: null, acceptedTerms: 0 };
 const LANGUAGES: Language[] = ['en', 'fil'];
 const APPEARANCES: Appearance[] = ['system', 'light', 'dark'];
+const ROLES: Role[] = ['employee', 'freelancer', 'business', 'other'];
 
 /** Reads saved preferences. Anything missing, corrupt or no longer supported falls back to its default. */
 export function parsePreferences(raw: string | null): Preferences {
@@ -28,6 +34,8 @@ export function parsePreferences(raw: string | null): Preferences {
     return {
       language: LANGUAGES.includes(saved?.language) ? saved.language : DEFAULTS.language,
       appearance: APPEARANCES.includes(saved?.appearance) ? saved.appearance : DEFAULTS.appearance,
+      role: ROLES.includes(saved?.role) ? saved.role : DEFAULTS.role,
+      acceptedTerms: Number.isInteger(saved?.acceptedTerms) ? saved.acceptedTerms : DEFAULTS.acceptedTerms,
     };
   } catch {
     return DEFAULTS;

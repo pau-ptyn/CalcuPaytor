@@ -17,7 +17,8 @@ const { createRoot } = jest.requireActual<{
 
 const get = jest.mocked(kv.get);
 const set = jest.mocked(kv.set);
-const DEFAULTS = { language: 'en', appearance: 'system' };
+const DEFAULTS = { language: 'en', appearance: 'system', role: null, acceptedTerms: 0 };
+const saves = (patch: object) => ['preferences', JSON.stringify({ ...DEFAULTS, ...patch })];
 
 type Update = ReturnType<typeof usePreferences>['update'];
 
@@ -46,7 +47,7 @@ beforeEach(() => {
 
 describe('parsePreferences', () => {
   it('reads saved choices', () => {
-    const saved = { language: 'fil', appearance: 'dark' };
+    const saved = { language: 'fil', appearance: 'dark', role: 'freelancer', acceptedTerms: 1 };
     expect(parsePreferences(JSON.stringify(saved))).toEqual(saved);
   });
 
@@ -56,9 +57,13 @@ describe('parsePreferences', () => {
 
   it('replaces only the unsupported value and drops unknown keys', () => {
     expect(parsePreferences('{"language":"fil","appearance":"sepia","scheme":"x"}')).toEqual({
+      ...DEFAULTS,
       language: 'fil',
-      appearance: 'system',
     });
+  });
+
+  it('asks again when the role or accepted terms are unreadable', () => {
+    expect(parsePreferences('{"role":"pilot","acceptedTerms":"yes"}')).toEqual(DEFAULTS);
   });
 });
 
@@ -90,7 +95,7 @@ describe('PreferencesProvider', () => {
     render();
     act(() => update({ language: 'fil' }));
     expect(container.textContent).toBe('fil system light Sahod');
-    expect(set).toHaveBeenLastCalledWith('preferences', '{"language":"fil","appearance":"system"}');
+    expect(set).toHaveBeenLastCalledWith(...saves({ language: 'fil' }));
   });
 
   it('keeps both of two changes made in the same tick', () => {
@@ -100,7 +105,7 @@ describe('PreferencesProvider', () => {
       update({ appearance: 'dark' });
     });
     expect(container.textContent).toBe('fil dark dark Sahod');
-    expect(set).toHaveBeenLastCalledWith('preferences', '{"language":"fil","appearance":"dark"}');
+    expect(set).toHaveBeenLastCalledWith(...saves({ language: 'fil', appearance: 'dark' }));
   });
 
   it('still applies a change when saving fails', () => {

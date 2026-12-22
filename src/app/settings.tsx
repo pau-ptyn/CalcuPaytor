@@ -1,9 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import Constants from 'expo-constants';
-import { useNavigation } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
+import { roles } from '@/components/role-options';
 import { Button, Card, Divider, ListRow, Notice, Screen, Segmented, Sheet, T } from '@/components/ui';
 import { SliceColors, Spacing, type SliceKey } from '@/constants/theme';
 import { DEFAULT_RATES, formatPeso } from '@/engine';
@@ -69,7 +70,8 @@ export default function SettingsScreen() {
   const tr = useTr();
   const t = useTheme();
   const navigation = useNavigation();
-  const { language, appearance, update } = usePreferences();
+  const { language, appearance, role, update } = usePreferences();
+  const [choosingRole, setChoosingRole] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [deletion, setDeletion] = useState<'idle' | 'done' | 'failed'>('idle');
 
@@ -120,6 +122,13 @@ export default function SettingsScreen() {
             { value: 'dark', label: tr('Dark', 'Dark') },
           ]}
           onChange={(value) => update({ appearance: value })}
+        />
+        <Divider />
+        <ListRow
+          icon="briefcase-outline"
+          label={tr('Your work', 'Trabaho mo')}
+          value={roles(tr).find((r) => r.value === role)?.label}
+          onPress={() => setChoosingRole(true)}
         />
       </Card>
 
@@ -188,9 +197,44 @@ export default function SettingsScreen() {
         ) : null}
       </Card>
 
+      <Card>
+        <ListRow icon="document-text-outline" label="Terms and conditions" onPress={() => router.push('/terms')} />
+      </Card>
+
       <T variant="small" style={{ textAlign: 'center' }}>
         {`CalcuPaytor ${Constants.expoConfig?.version ?? ''}`.trim()}
       </T>
+
+      <Sheet
+        visible={choosingRole}
+        title={tr('Your work', 'Trabaho mo')}
+        onClose={() => setChoosingRole(false)}>
+        <T>
+          {tr(
+            'This decides which calculator opens first the next time you open the app.',
+            'Ito ang magpapasya kung aling calculator ang unang bubukas sa susunod na buksan mo ang app.',
+          )}
+        </T>
+        {roles(tr).map(({ value, icon, label, hint }) => (
+          <Pressable
+            key={value}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: value === role }}
+            onPress={() => update({ role: value })}
+            style={styles.role}>
+            <Ionicons name={icon} size={22} color={t.primary} />
+            <View style={{ flex: 1 }}>
+              <T>{label}</T>
+              <T variant="small">{hint}</T>
+            </View>
+            <Ionicons
+              name={value === role ? 'radio-button-on' : 'radio-button-off'}
+              size={24}
+              color={value === role ? t.primary : t.textSecondary}
+            />
+          </Pressable>
+        ))}
+      </Sheet>
 
       <Sheet
         visible={confirming}
@@ -217,5 +261,6 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   rateName: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   swatch: { width: 10, height: 10, borderRadius: 3 },
+  role: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
   privacy: { flexDirection: 'row', gap: Spacing.md },
 });

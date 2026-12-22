@@ -59,6 +59,8 @@ export const Fonts = {
   medium: 'HankenGrotesk_500Medium',
   bold: 'HankenGrotesk_700Bold',
   heavy: 'HankenGrotesk_800ExtraBold',
+  /** The name, and the big headlines of the get-started screens. */
+  display: 'AlbertSans_600SemiBold',
 } as const;
 
 export const Spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;

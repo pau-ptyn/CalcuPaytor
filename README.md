@@ -116,7 +116,7 @@ If an agency changes how something is computed, and not just a number, edit the 
 
 ## Update the icon
 
-Edit the SVG files in `assets/brand/`: `mark.svg` (logo), `mark-light.svg` (loading screen), `mark-mono.svg` (one-colour Android icon) and `wordmark.svg` (the name on the loading screen). Then run:
+Edit the SVG files in `assets/brand/`: `mark.svg` (logo), `mark-light.svg` (loading screen), `mark-mono.svg` (one-colour Android icon) and `welcome.svg` (get-started picture). Then run:
 
 ```bash
 node scripts/render-icons.mjs

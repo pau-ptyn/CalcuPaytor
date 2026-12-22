@@ -1,13 +1,14 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
-import type { ComponentProps } from 'react';
+import { useEffect, type ComponentProps } from 'react';
 import { Pressable, View, type ColorValue } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { HOME } from '@/components/role-options';
 import { Fonts } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { useTr } from '@/lib/preferences';
+import { usePreferences, useTr } from '@/lib/preferences';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -40,7 +41,17 @@ function HeaderActions() {
   );
 }
 
+/** The first calculator is chosen once per launch. After that, people go where they tap. */
+let openedHome = false;
+
 export default function TabsLayout() {
+  const { role } = usePreferences();
+  useEffect(() => {
+    if (openedHome) return;
+    openedHome = true;
+    const home = HOME[role ?? 'other'];
+    if (home !== '/') router.replace(home);
+  }, [role]);
   const insets = useSafeAreaInsets();
   const t = useTheme();
   const tr = useTr();
