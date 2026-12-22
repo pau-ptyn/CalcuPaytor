@@ -27,13 +27,11 @@ Many workers in the Philippines get a payslip without knowing how the deductions
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Screens<br>Expo Router, React Native] --> B[Pay engine<br>plain TypeScript]
-  C[Rates<br>2026.json] --> B
-  B --> A
-  A --> D[(SQLite<br>on the phone)]
-  A --> E[PDF payslip<br>print or share]
+```
+Rates (2026.json) --> Pay engine (plain TypeScript) <--> Screens (React Native)
+                                                           |
+                                                           |--> SQLite on the phone
+                                                           |--> PDF payslip to print or share
 ```
 
 - **The pay engine is separate from the screens.** It has no React in it, so it can be tested alone and reused in an API later.
