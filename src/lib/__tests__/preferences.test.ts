@@ -5,6 +5,12 @@ import { parsePreferences, PreferencesProvider, usePreferences, useTr } from '@/
 
 let mockSystem: string | null = 'light';
 jest.mock('@/hooks/use-color-scheme', () => ({ useColorScheme: () => mockSystem }));
+let mockEmulator = false;
+jest.mock('@/lib/emulator', () => ({
+  get isEmulator() {
+    return mockEmulator;
+  },
+}));
 jest.mock('@/lib/kv', () => ({ kv: { get: jest.fn(), set: jest.fn(), remove: jest.fn() } }));
 
 // The React Native preset clashes with Jest's jsdom environment, so make a page here before loading react-dom.
@@ -41,6 +47,7 @@ function render() {
 
 beforeEach(() => {
   mockSystem = 'light';
+  mockEmulator = false;
   get.mockReset().mockReturnValue(null);
   set.mockReset();
 });
@@ -82,6 +89,16 @@ describe('PreferencesProvider', () => {
   it('restores saved choices over the phone setting', () => {
     get.mockReturnValue('{"language":"fil","appearance":"dark"}');
     expect(render()).toBe('fil dark dark Sahod');
+  });
+
+  it('remembers the accepted terms on a phone, and starts over only on the emulator', () => {
+    const saved = { language: 'fil', appearance: 'dark', role: 'freelancer', acceptedTerms: 1 };
+    get.mockReturnValue(JSON.stringify(saved));
+    render();
+    expect(set).toHaveBeenLastCalledWith('preferences', JSON.stringify(saved));
+    mockEmulator = true;
+    render();
+    expect(set).toHaveBeenLastCalledWith(...saves({ language: 'fil', appearance: 'dark' }));
   });
 
   it('still starts when storage cannot be read', () => {

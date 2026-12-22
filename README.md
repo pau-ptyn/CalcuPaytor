@@ -87,6 +87,8 @@ npm run typecheck   # TypeScript
 npm run lint        # ESLint
 ```
 
+On the Android emulator the app shows the get-started screens on every start, to make demos easier. On a real phone they show once.
+
 ## Folder layout
 
 ```

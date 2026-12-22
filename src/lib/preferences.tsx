@@ -1,6 +1,7 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { isEmulator } from '@/lib/emulator';
 import { kv } from '@/lib/kv';
 
 export type Language = 'en' | 'fil';
@@ -44,7 +45,9 @@ export function parsePreferences(raw: string | null): Preferences {
 
 function load(): Preferences {
   try {
-    return parsePreferences(kv.get(KEY));
+    const saved = parsePreferences(kv.get(KEY));
+    // For demos: the emulator shows the get-started screens every time the app starts. Saved results stay.
+    return isEmulator ? { ...saved, role: DEFAULTS.role, acceptedTerms: DEFAULTS.acceptedTerms } : saved;
   } catch {
     return DEFAULTS;
   }
