@@ -5,6 +5,7 @@ import { useEffect, type ComponentProps } from 'react';
 import { Pressable, View, type ColorValue } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CalculatorLoader } from '@/components/skeleton';
 import { HOME } from '@/components/role-options';
 import { Fonts } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -57,8 +58,13 @@ export default function TabsLayout() {
   const tr = useTr();
   return (
     <Tabs
+      screenLayout={({ children }) => <CalculatorLoader>{children}</CalculatorLoader>}
       screenOptions={{
         headerStyle: { backgroundColor: t.panel },
+        // Ends in the panel colour, so the header and the result look like one piece.
+        headerBackground: () => (
+          <View style={{ flex: 1, backgroundColor: t.panel, backgroundImage: t.headerGradient }} />
+        ),
         headerTintColor: t.panelText,
         headerTitleStyle: { fontFamily: Fonts.bold, fontSize: 20 },
         headerTitleAlign: 'left',

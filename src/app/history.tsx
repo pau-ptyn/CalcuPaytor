@@ -3,6 +3,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { SavedSkeleton, SKELETON_TIME } from '@/components/skeleton';
 import { Button, Card, Divider, EmptyState, Notice, Row, Screen, Sheet, T, type IconName } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { formatPeso } from '@/engine';
@@ -45,7 +46,12 @@ function groupByMonth(entries: HistoryEntry[], language: Language) {
   return groups;
 }
 
-function load(): { entries: HistoryEntry[]; failed: boolean } {
+interface Saved {
+  entries: HistoryEntry[];
+  failed: boolean;
+}
+
+function load(): Saved {
   try {
     return { entries: listEntries(), failed: false };
   } catch {
@@ -56,23 +62,31 @@ function load(): { entries: HistoryEntry[]; failed: boolean } {
 export default function HistoryScreen() {
   const tr = useTr();
   const { language } = usePreferences();
-  const [{ entries, failed }, setSaved] = useState(load);
+  const [saved, setSaved] = useState<Saved | null>(null);
   // Kept after closing so the sheet does not go blank while it slides away.
   const [selected, setSelected] = useState<HistoryEntry | null>(null);
   const [open, setOpen] = useState(false);
 
-  useFocusEffect(useCallback(() => setSaved(load()), []));
+  // Read after the screen has opened, so a long list never holds up the tap.
+  useFocusEffect(
+    useCallback(() => {
+      const timer = setTimeout(() => setSaved(load()), SKELETON_TIME);
+      return () => clearTimeout(timer);
+    }, []),
+  );
 
   return (
     <Screen>
-      {failed ? (
+      {!saved ? (
+        <SavedSkeleton />
+      ) : saved.failed ? (
         <Notice>
           {tr(
             'Your saved results could not be opened. Close the app and try again.',
             'Hindi mabuksan ang mga na-save mo. Isara ang app at subukan ulit.'
           )}
         </Notice>
-      ) : entries.length === 0 ? (
+      ) : saved.entries.length === 0 ? (
         <EmptyState
           icon="bookmark-outline"
           title={tr('Nothing saved yet', 'Wala ka pang na-save')}
@@ -82,7 +96,7 @@ export default function HistoryScreen() {
           )}
         />
       ) : (
-        groupByMonth(entries, language).map((group) => (
+        groupByMonth(saved.entries, language).map((group) => (
           <Card key={group.label} title={group.label}>
             <View style={styles.list}>
               {group.entries.map((entry) => (

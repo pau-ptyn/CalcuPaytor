@@ -31,6 +31,14 @@ export const Colors = {
     warningSoft: '#FDF1CC',
     warningText: '#6B4E00',
     scrim: 'rgba(16,35,63,0.5)',
+    // Gradients are only for the answer at the top and the main button. Everything to read or fill in stays plain.
+    headerGradient: 'linear-gradient(180deg, #143A6F 0%, #1B4A8A 100%)',
+    panelGradient:
+      'radial-gradient(ellipse 300px 96px at 88% 100%, #2864B6 0%, rgba(40,100,182,0) 100%), linear-gradient(180deg, #1B4A8A 0%, #2156A0 100%)',
+    buttonGradient: 'linear-gradient(180deg, #2963B4 0%, #1B4A8A 100%)',
+    skeleton: '#E2E9F2',
+    skeletonShine: 'rgba(255,255,255,0.75)',
+    skeletonClear: 'rgba(255,255,255,0)',
   },
   dark: {
     text: '#EAF1FB',
@@ -49,6 +57,13 @@ export const Colors = {
     warningSoft: '#3A3014',
     warningText: '#F6D67C',
     scrim: 'rgba(0,0,0,0.6)',
+    headerGradient: 'linear-gradient(180deg, #102C54 0%, #173C70 100%)',
+    panelGradient:
+      'radial-gradient(ellipse 300px 96px at 88% 100%, #255A9F 0%, rgba(37,90,159,0) 100%), linear-gradient(180deg, #173C70 0%, #1C4884 100%)',
+    buttonGradient: 'linear-gradient(180deg, #A6CAF8 0%, #7FAEEC 100%)',
+    skeleton: '#22365A',
+    skeletonShine: 'rgba(141,184,242,0.22)',
+    skeletonClear: 'rgba(141,184,242,0)',
   },
 } as const;
 

@@ -69,6 +69,16 @@ export interface Slice {
   amount: number;
 }
 
+/** The blended blue area under the header. Pin it with <Screen panel={...}>. */
+export function Panel({ children }: { children: ReactNode }) {
+  const t = useTheme();
+  return (
+    <View style={[styles.panel, { backgroundColor: t.panel, backgroundImage: t.panelGradient }]}>
+      <View style={styles.panelInner}>{children}</View>
+    </View>
+  );
+}
+
 /**
  * The signature element: the answer, plus a bar showing where each peso went.
  * Pin it with <Screen panel={...}>. Slices of 0 are hidden.
@@ -87,47 +97,45 @@ export function ResultPanel({
   const t = useTheme();
   const shown = slices.filter((s) => s.amount > 0);
   return (
-    <View style={[styles.panel, { backgroundColor: t.panel }]}>
-      <View style={styles.panelInner}>
-        <T variant="label" color={t.panelMuted}>
-          {label}
+    <Panel>
+      <T variant="label" color={t.panelMuted}>
+        {label}
+      </T>
+      <Text
+        accessibilityLiveRegion="polite"
+        adjustsFontSizeToFit
+        numberOfLines={1}
+        style={[textStyles.big, { color: t.panelText }]}>
+        {formatPeso(amount)}
+      </Text>
+      {shown.length > 0 ? (
+        <>
+          <View style={styles.bar} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {shown.map((s) => (
+              <View
+                key={s.key}
+                style={{ flexGrow: s.amount, flexBasis: 0, minWidth: 4, backgroundColor: SliceColors[s.key] }}
+              />
+            ))}
+          </View>
+          <View style={styles.legend}>
+            {shown.map((s) => (
+              <View key={s.key} style={styles.legendItem}>
+                <View style={[styles.swatch, { backgroundColor: SliceColors[s.key] }]} />
+                <T variant="small" color={t.panelText}>
+                  {s.label}
+                </T>
+              </View>
+            ))}
+          </View>
+        </>
+      ) : null}
+      {caption ? (
+        <T variant="small" color={t.panelMuted}>
+          {caption}
         </T>
-        <Text
-          accessibilityLiveRegion="polite"
-          adjustsFontSizeToFit
-          numberOfLines={1}
-          style={[textStyles.big, { color: t.panelText }]}>
-          {formatPeso(amount)}
-        </Text>
-        {shown.length > 0 ? (
-          <>
-            <View style={styles.bar} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-              {shown.map((s) => (
-                <View
-                  key={s.key}
-                  style={{ flexGrow: s.amount, flexBasis: 0, minWidth: 4, backgroundColor: SliceColors[s.key] }}
-                />
-              ))}
-            </View>
-            <View style={styles.legend}>
-              {shown.map((s) => (
-                <View key={s.key} style={styles.legendItem}>
-                  <View style={[styles.swatch, { backgroundColor: SliceColors[s.key] }]} />
-                  <T variant="small" color={t.panelText}>
-                    {s.label}
-                  </T>
-                </View>
-              ))}
-            </View>
-          </>
-        ) : null}
-        {caption ? (
-          <T variant="small" color={t.panelMuted}>
-            {caption}
-          </T>
-        ) : null}
-      </View>
-    </View>
+      ) : null}
+    </Panel>
   );
 }
 
@@ -344,7 +352,11 @@ export function Button({
       onPress={onPress}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
-      style={[styles.button, { backgroundColor: bg, opacity: disabled ? 0.45 : pressed ? 0.75 : 1 }]}>
+      style={[
+        styles.button,
+        variant === 'primary' ? { backgroundImage: t.buttonGradient } : null,
+        { backgroundColor: bg, opacity: disabled ? 0.45 : pressed ? 0.75 : 1 },
+      ]}>
       {icon ? <Ionicons name={icon} size={20} color={fg} /> : null}
       <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: fg }}>{label}</Text>
     </Pressable>
