@@ -132,4 +132,4 @@ CalcuPaytor is an independent app. It is not affiliated with or endorsed by any 
 
 ## Credits
 
-Designed, built and tested with help from [Claude Code](https://claude.com/claude-code), an AI coding assistant. Started from the Expo template. Released under the [MIT License](LICENSE).
+Started from the Expo template. Released under the [MIT License](LICENSE).
