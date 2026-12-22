@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import Constants from 'expo-constants';
 import { router, useNavigation } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 import { roles } from '@/components/role-options';
 import { Button, Card, Divider, ListRow, Notice, Screen, Segmented, Sheet, T } from '@/components/ui';
@@ -215,14 +215,14 @@ export default function SettingsScreen() {
             'Ito ang magpapasya kung aling calculator ang unang bubukas sa susunod na buksan mo ang app.',
           )}
         </T>
-        {roles(tr).map(({ value, icon, label, hint }) => (
+        {roles(tr).map(({ value, picture, label, hint }) => (
           <Pressable
             key={value}
             accessibilityRole="radio"
             accessibilityState={{ checked: value === role }}
             onPress={() => update({ role: value })}
             style={styles.role}>
-            <Ionicons name={icon} size={22} color={t.primary} />
+            <Image source={picture} fadeDuration={0} accessible={false} style={styles.picture} />
             <View style={{ flex: 1 }}>
               <T>{label}</T>
               <T variant="small">{hint}</T>
@@ -261,6 +261,7 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   rateName: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
   swatch: { width: 10, height: 10, borderRadius: 3 },
+  picture: { width: 40, height: 40 },
   role: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: Spacing.md },
   privacy: { flexDirection: 'row', gap: Spacing.md },
 });

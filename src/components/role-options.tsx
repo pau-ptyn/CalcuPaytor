@@ -1,6 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { ComponentProps } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View, type ImageSourcePropType } from 'react-native';
 
 import { Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTr, type Role } from '@/lib/preferences';
@@ -17,32 +16,32 @@ export const HOME = {
 
 export function roles(tr: Tr): {
   value: Role;
-  icon: ComponentProps<typeof Ionicons>['name'];
+  picture: ImageSourcePropType;
   label: string;
   hint: string;
 }[] {
   return [
     {
       value: 'employee',
-      icon: 'briefcase',
+      picture: require('../../assets/images/roles/employee.png'),
       label: tr('Employee', 'Empleyado'),
       hint: tr('See your take-home pay', 'Tingnan ang maiuuwing sahod'),
     },
     {
       value: 'freelancer',
-      icon: 'laptop',
+      picture: require('../../assets/images/roles/freelancer.png'),
       label: 'Freelancer',
       hint: tr('See your tax and contributions', 'Tingnan ang tax at contributions'),
     },
     {
       value: 'business',
-      icon: 'storefront',
+      picture: require('../../assets/images/roles/business.png'),
       label: tr('Business owner', 'May negosyo'),
       hint: tr('Work out pay for your team', 'Kuwentahin ang sahod ng mga tauhan'),
     },
     {
       value: 'other',
-      icon: 'search',
+      picture: require('../../assets/images/roles/other.png'),
       label: tr('Just looking', 'Tumitingin lang'),
       hint: tr('Try all the calculators', 'Subukan ang lahat ng calculator'),
     },
@@ -66,9 +65,7 @@ export function RoleOptions({ value, onChange }: { value: Role | null; onChange:
             accessibilityLabel={`${role.label}. ${role.hint}`}
             onPress={() => onChange(role.value)}
             style={[styles.card, selected ? styles.selected : null]}>
-            <View style={[styles.icon, { backgroundColor: selected ? '#F6C644' : '#DCE8F7' }]}>
-              <Ionicons name={role.icon} size={24} color={INK} />
-            </View>
+            <Image source={role.picture} fadeDuration={0} accessible={false} style={styles.picture} />
             <View style={{ flex: 1 }}>
               <Text style={styles.label}>{role.label}</Text>
               <Text style={styles.hint}>{role.hint}</Text>
@@ -98,7 +95,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   selected: { backgroundColor: '#A9CDFB', borderColor: INK },
-  icon: { width: 48, height: 48, borderRadius: Radius.md, alignItems: 'center', justifyContent: 'center' },
+  picture: { width: 54, height: 54 },
   label: { fontFamily: Fonts.display, fontSize: 18, lineHeight: 24, color: INK },
   hint: { fontFamily: Fonts.regular, fontSize: 14, lineHeight: 20, color: '#3B4F6B' },
 });

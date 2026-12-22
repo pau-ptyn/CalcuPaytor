@@ -39,12 +39,17 @@ const outputs = [
   { file: 'loading/page.png', size: 900, art: upright(without('back', 'rings', 'pen')) },
   { file: 'loading/rings.png', size: 900, art: upright(without('back', 'page', 'letter', 'pen')) },
   { file: 'loading/pen.png', size: 200, height: 750, art: upright(without('tilt')).replace('0 0 240 240', '-20 -146 40 150') },
+  ...['employee', 'freelancer', 'business', 'other'].map((role) => ({
+    file: `roles/${role}.png`,
+    size: 256,
+    art: readFileSync(join(root, `assets/brand/roles/${role}.svg`), 'utf8'),
+  })),
   { file: 'favicon.png', size: 512, art: mark, scale: 0.88, background: true, radius: 112 },
 ];
 
 const work = mkdtempSync(join(tmpdir(), 'calcupaytor-icons-'));
 try {
-  mkdirSync(join(root, 'assets/images/loading'), { recursive: true });
+  for (const folder of ['loading', 'roles']) mkdirSync(join(root, 'assets/images', folder), { recursive: true });
   for (const { file, size, height = size, art, scale = 1, background, radius = 0 } of outputs) {
     const px = size * scale;
     const offset = (size - px) / 2;
