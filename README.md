@@ -6,6 +6,8 @@ An Android app that works out take-home pay in the Philippines. It runs offline,
 
 > **Results are estimates.** They are not official payroll figures, or tax or legal advice. See [Accuracy](#accuracy).
 
+**[Download the Android app (APK)](https://github.com/pau-ptyn/CalcuPaytor/releases/latest)**. It needs Android 7 or newer. Open the file on your phone and allow installs from that source when Android asks.
+
 ## What it does
 
 - **Salary:** take-home pay after SSS, PhilHealth, Pag-IBIG and withholding tax. Handles monthly and daily pay, overtime, night differential, holidays, absences, allowances and loans.
@@ -16,6 +18,10 @@ An Android app that works out take-home pay in the Philippines. It runs offline,
 You can save results, share them as a payslip, and switch between English and Filipino or light and dark mode.
 
 ## Screenshots
+
+| Get started | Your work | Terms |
+|---|---|---|
+| <img src="docs/screenshots/get-started.png" width="170" alt="Get started screen"> | <img src="docs/screenshots/your-work.png" width="170" alt="Kind of work screen"> | <img src="docs/screenshots/terms.png" width="170" alt="Terms screen"> |
 
 | Salary | Freelance | 13th month | Payroll | Filipino, dark mode |
 |---|---|---|---|---|
@@ -44,7 +50,7 @@ Rates (2026.json) --> Pay engine (plain TypeScript) <--> Screens (React Native)
 
 ## How it was tested
 
-- **120 automated tests** cover the calculations, payslips, saved results and settings.
+- **122 automated tests** cover the calculations, payslips, saved results and settings.
 - **A second, separate calculation** checks the engine on 6,000 salaries and 3,000 mixed payslips. Contributions match to the centavo, and tax is within ₱1 of the BIR table, which rounds its amounts.
 - **Checked on an Android 16 emulator** in airplane mode: typing, saving, PDF sharing, Filipino, dark mode, large text and deleting data.
 
